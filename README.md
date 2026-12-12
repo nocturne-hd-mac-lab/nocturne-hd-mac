@@ -1,96 +1,78 @@
 # Shin Megami Tensei III Nocturne HD Remaster — Unofficial Native Mac Port (Test Build)
 
-> **Unofficial, unfinished test build for Apple Silicon Macs.**
-> This package contains **no game files**. You must use your own purchased Windows version (and your own DLC).
-> Not affiliated with or endorsed by ATLUS or SEGA. ©ATLUS ©SEGA.
+**Playtesters wanted.** If you have an Apple Silicon Mac and own the Windows HD Remaster, even 15–30 minutes of play can help. Try entering a name, playing with a controller or changing resolution. Please [tell me what happened](#how-to-report-bugs--join-discord), including what worked.
 
+[**Get the test build**](https://github.com/nocturne-hd-mac-lab/nocturne-hd-mac/releases/latest) · [**Set it up**](handbook.md#quick-start) · [**Check known issues**](known-issues.md)
+
+This unfinished build is unofficial. It contains no game files. The app is closed source and Apple has not notarized it. Read [what setup changes](technical-notes.md#package-checks) before running it.
 
 ## What Is This?
 
-This is an unofficial native Mac port of *Shin Megami Tensei III Nocturne HD Remaster* for Apple Silicon Macs, put together by a Japanese student looking for volunteer playtesters.
-
-A bundled local converter builds the Mac-ready game files directly on your Mac from your own purchased Windows installation folder (and any owned DLC). No game files are included in the download.
+I’m a Japanese student working on a native Apple Silicon version of the Windows HD Remaster. The converter runs on your Mac using your own purchased installation and any DLC you own.
 
 ## Current Status & What Needs Testing
 
-- **Runs natively on Apple Silicon** at **30 fps during gameplay** (matching the original) with all **eight original languages** (Japanese, English, French, Italian, German, Spanish, Traditional Chinese, and Korean).
-- Tested on my own Mac and by our first outside tester (an M6 Mac mini on macOS 27). Their reports helped fix **garbled English text**, **changing resolution in fullscreen**, and **Xbox controller input**.
-- **Still unfinished — your help is welcome!** Mid-game and late-game progression, DLC screens, full playthroughs in languages other than Japanese, 8 GB / 16 GB Macs, external displays, physical controllers (USB and Bluetooth), external-drive folder permissions, and name entry across languages all need real testing.
+The app targets 30 fps in gameplay and offers [eight languages](handbook.md#choose-a-language). The [test record](known-issues.md) separates automatic startup checks from actual play on specific builds.
 
-Please read [known-issues.md](known-issues.md) before playing so you know what has and has not been checked yet.
+Our first outside tester used an M6 Mac mini on macOS 27. Their reports led to changes to English text, fullscreen resolution and Xbox input. I’d especially like to hear whether those changes work on your setup.
+
+- **Hardware** — 8 GB or 16 GB Macs, external displays, controllers over USB or Bluetooth, and folder access on external drives.
+- **Gameplay** — name entry in each language, DLC screens, mid-game and late-game progression, and full playthroughs in languages other than Japanese.
 
 ## Requirements
 
-- **Apple Silicon Mac** (Intel Macs are not supported)
-- **Your own purchased Windows version** of *Shin Megami Tensei III Nocturne HD Remaster* (the installation folder containing `GameAssembly.dll`, plus any owned DLC under `dlc/<number>/`)
-  - *No Windows PC?* You can still download your own purchased Windows files directly on a Mac (via Wine/CrossOver or the Windows client's command-line downloader). See [handbook.md](handbook.md) for details.
-- **Python 3.11** — install the **macOS universal2 installer** from [python.org](https://www.python.org/downloads/macos/)
-- **About 36 GB of free disk space** before conversion (or an external drive via `--output`; see [handbook.md](handbook.md))
-- **Internet access** on first-time setup (to install the converter's Python packages)
+- An Apple Silicon Mac and your own Windows game folder containing `GameAssembly.dll`. [Get your files on a Mac](handbook.md#obtain-the-windows-files-on-a-mac) if you don’t have a Windows PC.
+- [Python 3.11 for macOS](https://www.python.org/downloads/macos/) (universal2 installer) and an internet connection for first setup.
+- [Plan for 36 GB of free space](handbook.md#before-you-begin) on the output drive once the Windows files, app and converter are in place. Back up important saves before testing.
 
 ## Quick Install
 
-You do not need any Terminal or Python experience. Setup is one Terminal command:
-
-1. Download the release package ZIP from the [latest release](https://github.com/nocturne-hd-mac-lab/nocturne-hd-mac/releases/latest) and double-click it to extract. Keep the extracted folder together.
-2. Open **Terminal** (**Applications → Utilities**).
-3. Type `sh ` (with a space after `sh`), drag **`setup.sh`** from the extracted folder into Terminal, and press **Return**.
-4. When asked, drag your **Windows installation folder** into Terminal and press **Return**.
-5. Leave Terminal open and wait for **`Setup finished.`**
-   - Conversion took about **12 minutes** on my Mac (times vary by Mac).
-   - If setup is interrupted, run the same command again to resume.
-   - Future updates automatically **reuse unchanged files**, so you do not have to reconvert everything.
-6. Close Terminal, then double-click the app (`OriginalMaterialFree.app`) inside the extracted folder to play.
+Follow the [seven setup steps](handbook.md#quick-start). Keep Terminal open until you see `Setup finished.` You can repeat the same command after an interruption. Updates can reuse compatible files.
 
 ### Quick Tips
 
-- **Loading seems stuck?** A macOS folder-access prompt may be hidden behind the game window. Check behind the window and choose **Allow** (or enable access in **System Settings → Privacy & Security → Files & Folders**).
-- **Language:** The app follows your Mac's first preferred supported language (defaulting to English). See [handbook.md](handbook.md) to launch in a different language with `--original-language`.
-- **Entering names:** Pick characters from the on-screen character table (direct keyboard typing and OS IME input are not connected).
-- **Security & manual setup:** This test build is not notarized by Apple. `setup.sh` verifies package checksums (`SHA256SUMS`) and signatures first, then removes macOS's downloaded-file quarantine mark **only** from the app, `ffmpeg`, and `ffprobe` without changing any system-wide security settings. If you prefer to review and run each step yourself, see **Advanced: manual setup** in [handbook.md](handbook.md).
+- [Setup stopped or loading seems stuck](handbook.md#if-something-goes-wrong)
+- [Change language or enter a name](handbook.md#choose-a-language)
+- [Choose an external drive or reuse previous files](handbook.md#setup-options)
+- [Review the manual setup](handbook.md#advanced-manual-setup)
 
 ## How to Report Bugs & Join Discord
 
-Even playing for 15–30 minutes and telling me what broke (or worked!) helps a lot. You do not need to finish the game.
+Use [GitHub Issues](https://github.com/nocturne-hd-mac-lab/nocturne-hd-mac/issues) or the [tester Discord](https://discord.gg/YPFDF6Q9C9). An AI assistant on Discord helps answer setup questions and translates messages between us.
 
-- **Tester Discord:** https://discord.gg/YPFDF6Q9C9
-  - A small server for testers. I am a Japanese student and my English is not very strong, so there is an AI assistant bot in the server that helps answer setup questions and translates messages between us.
-- **GitHub Issues:** [Issues](https://github.com/nocturne-hd-mac-lab/nocturne-hd-mac/issues)
-  - Prefer not to use Discord? Please open an issue right here on GitHub.
+Include your Mac model and chip, macOS version, identifiers from `version.json`, what you tried, what you expected and what happened. Mark spoilers for mid-game, late-game or ending details and screenshots.
 
-When reporting a bug, it helps a lot to include:
-- Your Mac chip/model and macOS version
-- The identifiers from `version.json`
-- Where the issue happened, what happened, and what you expected
-- Relevant error lines from `~/Library/Logs/SMT3HDRestoration/Nocturne HD/Player.log` or `conversion-report.json`
-
-> **Privacy & spoiler reminder before sharing logs:**
-> 1. Make a copy of the log/report first and replace your home folder path, account name, and any personal details with `REDACTED`.
-> 2. Never upload Windows game files, converted files, or save files.
-> 3. Please add a **Spoilers** label for any mid-game, late-game, or ending details or screenshots.
+[Remove personal details from a copy of the log](handbook.md#logs-and-bug-reports) and share only the relevant error lines. If in doubt, describe the symptom without attaching anything. Never upload game files, converted materials or saves.
 
 ## FAQ
 
 ### Was this built with AI?
-Yes. This port was built with heavy AI coding assistance (**Codex** and **Claude**) and tested on my Mac. Because I am working solo with heavy AI help, there will likely be bugs and edge cases I have not run into yet — that is why volunteer playtesters are so helpful.
+
+Yes. I work solo with substantial help from Codex and Claude. I test on my Mac and rely on volunteers to find problems on other setups.
 
 ### Where are the game files? Can I play without owning the Windows version?
-No game files are included here, and you cannot play without owning the game. You must supply your own purchased Windows version (and your own DLC). The bundled converter builds the Mac-ready files locally on your machine.
+
+You need your own purchased Windows copy. The package contains the tools to convert it locally.
 
 ### Why is it 30 fps? Will there be a 60 fps mode?
-It runs at 30 fps during gameplay just like the original HD Remaster. No 60 fps mode is planned.
+
+The game follows the original HD Remaster’s 30 fps gameplay rate. No 60 fps mode is planned.
 
 ### Is the source code public?
-Not for now. The setup script (`setup.sh`), converter scripts, checksums (`SHA256SUMS`), and step-by-step manual setup instructions ([handbook.md](handbook.md)) are included so you can see what setup does on your Mac, while the app's source code itself is kept private for now. If you are not comfortable running a closed-source, un-notarized test build, I completely understand — please feel free to wait.
+
+The package includes the [setup and converter scripts](handbook.md#advanced-manual-setup) and checksums. The app source remains private. If that makes you uncomfortable, please wait.
 
 ### Does this work on Intel Macs?
-No, Apple Silicon Macs only.
+
+No. The app requires Apple Silicon.
 
 ### Is this related to Magatama (the PS2-based Nocturne project)?
-No, they are completely separate projects. Magatama is based on the original PS2 version, whereas this port converts and runs your own purchased **Windows HD Remaster** (including its HD assets, eight original languages, and owned DLC) natively on Apple Silicon.
+
+No. Magatama is based on the PS2 game. This project uses your Windows HD Remaster files.
 
 ### Where are saves kept?
-Normal saves are stored in `~/Library/Application Support/org.smt3hd.restoration/original/player/`. Setup does not overwrite existing saves, though since this is an unfinished test build, keeping a backup of important saves is always a good idea.
+
+See [the save location](handbook.md#configure-materials-and-open-the-app). Setup leaves saves alone. Save compatibility and migration still need testing.
 
 ## Disclaimers
 

@@ -2,43 +2,46 @@
 
 Unofficial, unfinished test version for Apple Silicon Macs. Use your own purchased Windows version and your own DLC files. Not affiliated with or endorsed by ATLUS or SEGA. ©ATLUS ©SEGA
 
-Thank you for helping test this build. You do not need any Terminal or Python experience to get started.
+Follow these steps once. Leave Terminal open until you see **`Setup finished.`** If you already tried setup, [find your symptom](#if-something-goes-wrong).
 
-**Before you begin:**
-- Have your **Windows installation folder** ready (your own copy, containing `GameAssembly.dll`).
-- Install **Python 3.11** from [python.org](https://www.python.org/downloads/macos/) (**macOS universal2 installer**).
-- Keep at least **36 GB free** before conversion.
+## Before you begin
 
-**Setup steps:**
+- Download the [test build](https://github.com/nocturne-hd-mac-lab/nocturne-hd-mac/releases/latest) and have [your own Windows installation folder](#obtain-the-windows-files-on-a-mac) ready. It must contain `GameAssembly.dll`.
+- Install [Python 3.11 for macOS](https://www.python.org/downloads/macos/) using the **macOS universal2 installer**. First setup needs internet access.
+- Allow **36 GB free on the output drive** after installing the Windows files, app and converter. This covers about 13.4 GB for the output and a 22 GB margin. The [18 GB calculation](technical-notes.md#free-space) uses a smaller 4 GB margin that has not been tested under low-space conditions. Allow extra room for downloading and unpacking.
+- Back up important saves. Read [what the script checks](technical-notes.md#package-checks) and confirm the source of the package. Apple has not notarized the app.
+
+## Run setup
+
 1. Double-click the downloaded package ZIP to extract it. Keep the extracted folder together.
 2. Open **Terminal** (**Applications → Utilities**).
-3. Type `sh ` (with the space), drag **setup.sh** from the extracted folder into Terminal, and press **Return**. This is the only setup command.
-   *(Dragging a file into Terminal only pastes its path; it does not move or copy the file.)*
+3. Type `sh` followed by **one space**, drag **setup.sh** from the extracted folder into Terminal, then press **Return**. Dragging the file pastes its path.
 4. When asked, drag your **Windows installation folder** into Terminal and press **Return**.
 5. Setup checks the package files, extracts the app, verifies signatures, and installs any needed Python packages (internet required on first setup).
 6. Wait for **“Setup finished.”** Leave Terminal open while setup converts the files. If interrupted, run the same command again. No virtual environment activation is needed.
-7. Close Terminal, then double-click **OriginalMaterialFree.app** in the extracted folder to play. If macOS asks for folder access, choose **Allow**. If loading seems stuck, check behind the game window for a permission prompt.
+7. Close Terminal and double-click **OriginalMaterialFree.app** in the extracted folder. If loading seems stuck, check behind the game window for a folder-access prompt.
 
-By default, setup saves your **converted materials** (the Mac-ready game files the converter makes from your own copy) in your Library’s Application Support folder, away from Documents and Downloads. Setup keeps previous materials and backs up any existing materials setting. Please keep the converted materials after closing Terminal.
+Keep the converted materials in place. By default, setup puts them in your Library’s Application Support folder and backs up any existing materials setting.
 
 ## If something goes wrong
 
-- **Setup stops with a message:** Read the message printed after `Setup stopped:`. In many cases, you can fix the issue, leave the package folder and any partial output where they are, and run the same `sh ` + `setup.sh` command again to continue. If you are stuck, please keep the conversion report (if one was created) and ask the organizer for help.
-- **The game seems stuck on the loading spinner:** A macOS permission prompt (asking for folder or external-drive access) may be hidden behind the game window. Look behind the game window and choose **Allow**. If access was denied earlier, open **System Settings → Privacy & Security → Files & Folders**, enable access for the app if it is listed, and reopen it.
-- **macOS says the app cannot be opened:** Make sure `setup.sh` finished completely first. After checking the package checksums (file fingerprints) and signatures, setup removes macOS’s downloaded-file quarantine mark only from `OriginalMaterialFree.app`, `ffmpeg`, and `ffprobe`, leaving system-wide security settings unchanged. If you are setting up manually, follow the signature-check and quarantine steps in **Advanced: manual setup**. Please do not disable system-wide checks. If macOS still will not open the app, note the exact message and ask the organizer for help.
-- **Not enough free space:** Keep at least **36 GB free** before conversion (leave room for **13.4 GB** of output plus **22 GB free**). If your Mac’s main drive is tight on space, you can save the converted materials on an external drive using `--output` (see **Setup options** below).
+- **`Setup stopped:`** Read the message that follows. Keep the package, partial output and conversion report. Once you’ve addressed the cause, repeat the same command with the same options. If that fails, [send the error message](#logs-and-bug-reports).
+- **Loading spinner.** Check for a [folder permission request](#configure-materials-and-open-the-app) behind the app.
+- **macOS won’t open the app.** Check that setup finished. Keep system-wide protections enabled. Read [what setup verifies](technical-notes.md#package-checks) or review the [manual steps](#advanced-manual-setup). If the app still won’t open, report the exact message.
+- **Not enough free space.** Free extra space before retrying. For a new conversion you can [choose an external drive](#setup-options).
 - **Python 3.11 not found:** Install **Python 3.11** using the **macOS universal2 installer** from [python.org](https://www.python.org/downloads/macos/). Close and reopen **Terminal**, then run the setup command again. If you are on an Apple Silicon Mac and see a Rosetta message instead, turn off **“Open using Rosetta”** for Terminal and reopen Terminal.
 
 ## Obtain the Windows files on a Mac
 
-You do not need a Windows PC. Here are two ways to get your own Windows files on a Mac:
+The [command-line route was checked on one Mac](technical-notes.md#obtaining-the-windows-files). The Wine and CrossOver route still needs a tester.
 
 - **Command-line downloader:** Set the Windows client's command-line downloader to platform `windows`, direct it to a separate installation folder, and download application **1413480** using your own account. Please ask the organizer for the exact downloader setup if needed.
 - **Wine or CrossOver:** Run the Windows client inside Wine or CrossOver, install your own Windows version, and then select that installation folder as your input.
 
 Owned DLC is stored under `dlc/<number>/`.
 
-**Please remember:**
+**Protect your account**
+
 - Enter passwords and verification codes **only** in the official client's prompts, never in commands, reports, or messages.
 - Use only your own purchased Windows version and DLC. Never download another person's game files.
 
@@ -46,7 +49,7 @@ Owned DLC is stored under `dlc/<number>/`.
 
 You can add extra options to the same setup command if needed. Put double quotes around any path that contains spaces.
 
-- `--output`: Choose a new conversion-output folder, including on an external drive. Leave room for **13.4 GB** of output plus **22 GB free**.
+- `--output`: Choose a new conversion-output folder, including on an external drive. Check the [space recommendation](#before-you-begin) on that drive.
 - `--reuse`: Point to previous converted materials so setup can read from them without changing them. Without this option, setup looks for a previous folder in `materials.json`. The converter reuses files only when its checks pass.
 - `--config`: Choose an alternate configuration file for isolated checks.
 
@@ -88,7 +91,10 @@ open -n "/absolute/path/to/OriginalMaterialFree.app" --args --original-language 
 
 ## Advanced: manual setup
 
-Use this section only if you prefer to run each setup step yourself instead of using `setup.sh`.
+If `setup.sh` finished, you can skip this section.
+
+<details>
+<summary>Run the setup steps manually from the extracted package</summary>
 
 1. From the extracted package folder, check the package checksums (`SHA256SUMS`), unpack `app.zip`, create a Python virtual environment (`.venv`, a self-contained folder for the converter’s packages), install its packages, and verify signatures:
 
@@ -139,24 +145,19 @@ An absent attribute needs no action. Do not disable system-wide checks.
 
 Place it at `~/Library/Application Support/org.smt3hd.restoration/materials.json`, then double-click **OriginalMaterialFree.app**. The converter does not write this configuration for you.
 
+</details>
+
 ## Logs and bug reports
 
-Please read [known-issues.md](known-issues.md) first. Measurements, inspection details, and tested limits are in [technical-notes.md](technical-notes.md).
+Read [known issues](known-issues.md). Include your Mac chip, macOS version, the identifiers from `version.json`, what you did and how the result differed from what you expected. Label spoilers for mid-game, late-game and ending details or screenshots.
 
-When reporting a problem, please include:
-- Your Mac chip and macOS version
-- The identifiers from `version.json`
-- Where the problem occurred, what happened, and what you expected
-- A **spoilers** label for any late-game or ending details or screenshots
+- **Conversion report** — `conversion-report.json` in the conversion output folder.
+- **App log** — look for `~/Library/Logs/SMT3HDRestoration/Nocturne HD/Player.log`. This is the [expected location](technical-notes.md#logs). Logging in the final archive is unconfirmed.
 
-**Where to find logs:**
-- **Conversion report:** in the conversion output folder (`conversion-report.json`).
-- **App log:** normally `~/Library/Logs/SMT3HDRestoration/Nocturne HD/Player.log`.
+**Before sharing anything**
 
-**Before sharing logs or reports:**
-Logs and reports may include local paths. Before sharing one:
 1. Copy the file first.
 2. Replace your home path, account, and full name with `REDACTED`.
 3. Check the copy for any remaining names, email addresses, personal folders, private URLs, and credentials.
 
-Send only relevant error lines. If you are unsure, describe the symptom without an attachment. Never send Windows files, converted materials, or saves.
+Send only relevant error lines via [GitHub Issues or the tester Discord](README.md#how-to-report-bugs--join-discord). If you’re unsure, describe the symptom without an attachment. Never send Windows files, converted materials or saves.
